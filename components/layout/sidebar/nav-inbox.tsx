@@ -1,7 +1,5 @@
 'use client';
 
-import { type LucideIcon } from 'lucide-react';
-
 import {
    SidebarGroup,
    SidebarMenu,
@@ -9,20 +7,13 @@ import {
    SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import Link from 'next/link';
+import { inboxItems } from '@/mock-data/side-bar-nav';
 
-export function NavInbox({
-   inbox,
-}: {
-   inbox: {
-      name: string;
-      url: string;
-      icon: LucideIcon;
-   }[];
-}) {
+export function NavInbox() {
    return (
       <SidebarGroup className="group-data-[collapsible=icon]:hidden">
          <SidebarMenu>
-            {inbox.map((item) => (
+            {inboxItems.map((item) => (
                <SidebarMenuItem key={item.name}>
                   <SidebarMenuButton asChild>
                      <Link href={item.url}>
